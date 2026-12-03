@@ -36,7 +36,13 @@ jobs:
         env:
           # base_path is /repo for project sites and empty for root/custom-domain sites.
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
         run: |
+          case "$VITE_SUPABASE_PUBLISHABLE_KEY" in
+            ""|sb_publishable_*) ;;
+            *) echo "::error::Set VITE_SUPABASE_PUBLISHABLE_KEY to a publishable key."; exit 1 ;;
+          esac
           npm run build
           npm run check:pages
       - name: Upload built site

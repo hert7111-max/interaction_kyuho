@@ -4,3 +4,41 @@
 @media(max-width:700px){.experiment-menu a{font-size:9px;padding:8px 9px;gap:5px}.experiment-menu svg{width:12px;height:12px}.experiment-menu{gap:2px}}
 
 .experiment-menu{max-width:calc(100% - 28px);overflow-x:auto;scrollbar-width:none}.experiment-menu::-webkit-scrollbar{display:none}.experiment-menu a{flex-shrink:0}
+
+.guestbook-link {
+  position: fixed;
+  z-index: 101;
+  top: 19px;
+  right: 18px;
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  padding: 0 14px;
+  border: 1px solid #90aea960;
+  border-radius: 8px;
+  background: #17282bf2;
+  color: #daf1df;
+  font: 700 .875rem/1 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.guestbook-link:hover {
+  background: #2b4547;
+}
+
+body[data-experiment=arcade] nav.experiment-menu {
+  max-width: calc(100% - 208px);
+}
+
+@media (max-width: 760px) {
+  body[data-experiment=arcade] nav.experiment-menu {
+    left: 14px;
+    max-width: calc(100% - 108px);
+    transform: none;
+  }
+
+  .guestbook-link {
+    top: 15px;
+    right: 14px;
+  }
+}

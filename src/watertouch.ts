@@ -27,24 +27,21 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML=`
   <div class="vignette" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="./" aria-label="WaterTouch 홈"><span class="brand-symbol">${icon('drop')}</span><span>WaterTouch<span class="brand-period">.</span></span></a>
-    <div class="experiment"><span class="hairline"></span>INTERACTION EXPERIMENT<span class="experiment-number">008</span></div>
     <nav class="header-actions" aria-label="화면 도구"><button id="help" class="icon-button" aria-label="사용 방법">${icon('help')}</button><button id="fullscreen" class="icon-button" aria-label="전체 화면">${icon('expand')}</button></nav>
   </header>
-  <div class="live-caption"><span class="status-dot" id="status-dot"></span><span id="status-label">WATER SURFACE</span><span class="caption-divider"></span><span id="mode-label">손끝으로 일으키는 작은 변화</span></div>
-  <section class="intro" id="intro" aria-labelledby="intro-title">
-    <div class="intro-orbit" aria-hidden="true"><i></i><i></i><i></i><span>${icon('drop')}</span><b class="orbit-spark"></b></div>
-    <span class="eyebrow">A LITTLE TOUCH. AN ENDLESS RIPPLE.</span>
-    <h1 id="intro-title">당신의 손끝에서,<br><em>물결이 시작됩니다.</em></h1>
-    <p id="intro-description">익숙한 카메라 화면이 물의 표면으로.<br>양손을 펼치고, 손끝으로 가만히 물살을 그려보세요.</p>
-    <button class="primary-button" id="start">${icon('camera')}<span>카메라 시작하기</span>${icon('arrow')}</button>
-    <button class="demo-button" id="demo">먼저 물결 체험하기 <span>↗</span></button>
-    <p class="permission-note">카메라 영상은 기기에만 머물러요.</p>
-    <p class="error" id="error" role="alert"></p>
+  <div class="live-caption"><span class="status-dot" id="status-dot"></span><span id="status-label">WATER SURFACE</span><span class="caption-divider"></span><span id="mode-label">손 인식</span></div>
+  <section class="example-entry" id="intro" aria-labelledby="intro-title">
+    <div class="example-entry-content">
+      <h1 id="intro-title">WaterTouch</h1>
+      <p>카메라 권한을 허용하고 양손을 화면에 펼치세요. 손가락 끝을 움직이면 그 자리에 물결이 생깁니다.</p>
+      <button type="button" id="start"><span>카메라 시작하기</span></button>
+      <p id="error" role="alert"></p>
+    </div>
   </section>
   <div class="experience-hint" id="experience-hint" hidden>${icon('hand')}<span id="hint-text">카메라에 양손을 펼쳐보세요.</span></div>
   <aside class="tracking" aria-label="손 인식 상태"><div class="tracking-heading"><span class="tiny-cross">+</span>LIVE TRACKING</div><div class="tracking-numbers"><strong id="hands-count">0<span>/ 2</span></strong><span>HANDS</span><i></i><strong id="tips-count">0<span>/ 10</span></strong><span>FINGERTIPS</span></div><div class="finger-meters" aria-hidden="true"><span>L</span>${'<i></i>'.repeat(5)}<b></b><span>R</span>${'<i></i>'.repeat(5)}</div></aside>
   <section class="control-panel" aria-label="물결 설정">
-    <div class="control-title">${icon('wave')}<span>물결 설정<small>MAKE IT YOUR OWN</small></span></div>
+    <div class="control-title">${icon('wave')}<span>물결 설정</span></div>
     <label class="slider-control" for="intensity"><span>물결 강도 <output id="intensity-value">65%</output></span><input id="intensity" type="range" min="10" max="100" value="65"/></label>
     <label class="slider-control" for="persistence"><span>물결 여운 <output id="persistence-value">70%</output></span><input id="persistence" type="range" min="0" max="100" value="70"/></label>
     <div class="panel-divider"></div>
@@ -53,10 +50,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML=`
     <button id="reset" class="panel-icon" aria-label="물결 지우기">${icon('reset')}</button>
     <button id="pause" class="panel-icon" aria-label="카메라 일시정지" disabled>${icon('pause')}</button>
   </section>
-  <footer class="footer"><span>MOVE SLOWLY. FEEL THE FLOW.</span><span class="footer-right"><i></i>MEDIAPIPE HAND TRACKING<span>×</span>REAL-TIME WATER</span></footer>
   <div id="toast" class="toast" role="status"></div>
 </main>
-<dialog id="help-dialog"><button id="close-help" class="icon-button close-help" aria-label="닫기">${icon('close')}</button><span class="eyebrow">HOW TO WATERTOUCH</span><h2>손끝으로, 물결을 그려요.</h2><ol><li><b>카메라를 켜주세요.</b><span>브라우저의 카메라 접근 요청을 허용해주세요.</span></li><li><b>양손을 화면에 펼쳐주세요.</b><span>엄지부터 새끼손가락까지, 양손의 손끝 10개를 추적해요. 밝은 곳에서 손 전체가 보이면 더 잘 인식해요.</span></li><li><b>천천히 물살을 가르세요.</b><span>손끝에서 물결이 퍼지고, 움직이는 길을 따라 화면이 굴절돼요. 강도와 여운을 조절해보세요.</span></li></ol><p>‘먼저 물결 체험하기’에서는 마우스나 터치로 물결을 만들 수 있어요. 카메라는 HTTPS 또는 localhost에서 사용할 수 있어요.</p></dialog>`
+<dialog id="help-dialog"><button id="close-help" class="icon-button close-help" aria-label="닫기">${icon('close')}</button><h2>WaterTouch 사용 방법</h2><ol><li><b>카메라를 켜주세요.</b><span>브라우저의 카메라 접근 요청을 허용해주세요.</span></li><li><b>양손을 화면에 펼쳐주세요.</b><span>엄지부터 새끼손가락까지, 양손의 손끝 10개를 추적해요. 밝은 곳에서 손 전체가 보이면 더 잘 인식해요.</span></li><li><b>천천히 물살을 가르세요.</b><span>손끝에서 물결이 퍼지고, 움직이는 길을 따라 화면이 굴절돼요. 강도와 여운을 조절해보세요.</span></li></ol><p>‘카메라 없이 체험하기’에서는 마우스나 터치로 물결을 만들 수 있어요. 카메라는 HTTPS 또는 localhost에서 사용할 수 있어요.</p><button type="button" class="demo-button" id="demo">카메라 없이 체험하기</button></dialog>`
 const $=<T extends HTMLElement>(selector:string)=>document.querySelector<T>(selector)!
 const video=$<HTMLVideoElement>('#camera-video')
 const canvas=$<HTMLCanvasElement>('#water')
@@ -127,7 +123,7 @@ async function startCamera(){
     start.querySelector('span')!.textContent='손 인식 준비 중…';setStatus('LOADING HAND TRACKING')
     await loadTracker()
     active=true;lastVideoTime=-1;setExperience();pause.disabled=false;updatePause();setStatus('CAMERA LIVE',true)
-    $('#mode-label').textContent='양손 · 10개의 손끝 · 무한한 물결';$('#hint-text').textContent='카메라에 양손을 펼쳐보세요.'
+    $('#mode-label').textContent='양손 · 손끝 10개';$('#hint-text').textContent='카메라에 양손을 펼쳐보세요.'
     stream.getVideoTracks()[0]?.addEventListener('ended',()=>{if(active)trackingError()})
   }catch(error){
     stopCamera();$('#intro').hidden=false;$('#experience-hint').hidden=true;pause.disabled=true
@@ -139,7 +135,8 @@ async function startCamera(){
 start.addEventListener('click',()=>void startCamera())
 $('#demo').addEventListener('click',()=>{
   if(starting)return
-  stopCamera();demo=true;paused=false;setExperience();setStatus('PLAYGROUND',true);$('#mode-label').textContent='마우스와 터치로 미리 만나는 물결';$('#hint-text').innerHTML='화면을 드래그해 물결을 그려보세요. <button id="demo-camera">카메라 켜기 ↗</button>';$('#demo-camera').addEventListener('click',()=>void startCamera());pause.disabled=true
+  help.close()
+  stopCamera();demo=true;paused=false;setExperience();setStatus('PLAYGROUND',true);$('#mode-label').textContent='마우스 · 터치';$('#hint-text').innerHTML='화면을 드래그해 물결을 그려보세요. <button id="demo-camera">카메라 켜기 ↗</button>';$('#demo-camera').addEventListener('click',()=>void startCamera());pause.disabled=true
   water.disturb([{from:{x:.5,y:.5},to:{x:.5,y:.5},strength:.65}])
 })
 function receiveHands(data:{landmarks:{x:number;y:number}[][];handedness:{categoryName:string}[][];timestamp:number}){

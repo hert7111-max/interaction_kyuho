@@ -1,0 +1,89 @@
+.example-entry {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 90px 20px 24px;
+  background: rgb(9 14 20 / 68%);
+  color: #f4f6f9;
+}
+
+.example-entry[hidden] {
+  display: none;
+}
+
+.example-entry-content {
+  width: min(100%, 440px);
+  margin: auto;
+  padding: clamp(22px, 5vw, 34px);
+  border: 1px solid #8797a549;
+  border-radius: 16px;
+  background: #151e29;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+.example-entry h1 {
+  margin: 0 0 16px;
+  font-size: clamp(1.75rem, 6vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.example-entry p,
+.example-entry ol {
+  margin: 0;
+  color: #d8e1eb;
+}
+
+.example-entry ol {
+  padding-inline-start: 1.35em;
+}
+
+.example-entry li + li {
+  margin-top: 7px;
+}
+
+.example-entry button {
+  min-height: 44px;
+  margin-top: 22px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #d7e9f3;
+  color: #13202a;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.example-entry button:hover:not(:disabled) {
+  background: #fff;
+}
+
+.example-entry button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.example-entry button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.example-entry p[role="alert"] {
+  margin-top: 12px;
+  color: #ffd4c5;
+}
+
+.example-entry p[role="alert"]:empty {
+  display: none;
+}
+
+main:has(> .example-entry:not([hidden])) > :is(
+  .arcade-controls,
+  .topbar, .live-caption, .tracking, .control-panel,
+  .snow-header, .snow-caption, .snow-stats, .snow-dock
+) {
+  visibility: hidden;
+}

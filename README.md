@@ -52,6 +52,24 @@ VITE_BASE_PATH=/interaction_kyuho/ npm run check:pages
 
 참고: [Vite의 GitHub Pages 배포 안내](https://vite.dev/guide/static-deploy.html#github-pages), [GitHub Pages의 Actions 배포 설정](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
+## Supabase 방명록 연결
+
+방명록은 CRT Arcade 우상단에서 열 수 있습니다. 주소는 `/?example=guestbook`이며, GitHub Pages에서는 저장소 경로 뒤에 붙입니다. 글은 로그인 없이 공개되며 이름 30자, 메시지 500자까지 입력할 수 있습니다.
+
+1. **Supabase에서 테이블 만들기.** 이미 만든 프로젝트의 **SQL Editor → New query**를 열고 [guestbook.sql](supabase/guestbook.sql) 전체를 붙여 넣은 뒤 **Run**을 누릅니다. `public.guestbook_entries` 테이블, 공개 조회·작성용 RLS 정책, Supabase Realtime 등록을 한 번에 적용합니다. 수정·삭제가 필요하면 프로젝트 관리자가 Table Editor에서 처리합니다.
+2. **프로젝트 URL과 공개 키 복사.** Supabase 대시보드의 **Connect** 또는 프로젝트 설정에서 Project URL과 Publishable key를 확인합니다. `postgresql://` 연결 문자열과 `sb_secret_`·`service_role` 키는 브라우저에 사용할 수 없습니다.
+3. **GitHub Actions 변수 등록.** 저장소의 **Settings → Secrets and variables → Actions → Variables → New repository variable**에서 아래 두 값을 추가합니다. Vite가 배포 시 브라우저 코드에 포함하는 공개 설정입니다.
+
+   | 변수 이름 | 값 |
+   | --- | --- |
+   | `VITE_SUPABASE_URL` | Project URL (예: `https://프로젝트ID.supabase.co`) |
+   | `VITE_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_`로 시작하는 공개 키 |
+
+4. **배포.** 변경 사항을 `main`에 push합니다. 이미 코드가 올라가 있고 변수만 등록했다면 **Actions → Deploy to GitHub Pages → Run workflow → main**으로 새 빌드를 실행합니다. 변수 변경은 다음 빌드부터 적용됩니다.
+5. **확인.** 배포 사이트에서 **방명록**을 눌러 테스트 글을 남깁니다. 작성 직후 포스트잇이 보이고 새로고침해도 남아 있어야 합니다. 같은 페이지를 두 탭에 열고 한 탭에서 글을 남기면 다른 탭에도 자동으로 표시됩니다. 저장은 되는데 다른 탭에 나타나지 않으면 `guestbook_entries`가 `supabase_realtime` publication에 포함됐는지 확인합니다.
+
+로컬에서 연결하려면 [.env.example](.env.example)을 `.env.local`로 복사하고 같은 두 값을 입력합니다. 로그인 없는 공개 작성 방식이므로 게시물은 방문자에게 공개되며, 스팸 방지를 위한 CAPTCHA나 자동 검수는 포함돼 있지 않습니다.
+
 ## 로컬 네트워크 HTTPS 개발
 
 개발 서버는 `0.0.0.0`에 바인딩되며 HTTPS와 HMR의 WSS를 함께 사용합니다. 기존 `/party` WebSocket, API, 카메라, 모델 로딩과 예제 메뉴를 유지합니다. `npm start`와 `npm run preview`의 기존 HTTP 프로덕션 서버 동작은 바꾸지 않았습니다.

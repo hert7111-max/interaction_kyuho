@@ -9,9 +9,21 @@ import {cameraToSurface,smoothPoint} from './water-math'
 import type {Point} from './water-math'
 const paths:Record<string,string>={camera:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 2-3h4l2 3"/><circle cx="12" cy="13" r="4"/>',off:'<path d="m3 3 18 18M9 6l1-3h4l2 3h2a3 3 0 0 1 3 3v8M6 6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h12M9 10a4 4 0 0 0 5 5"/>',reset:'<path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/>',expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>'}
 const icon=(name:string)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`
-document.querySelector('#app')!.innerHTML=`<main class="arcade-app"><video id="arcade-video" autoplay playsinline muted aria-hidden="true"></video><canvas id="arcade-canvas" aria-label="로우폴리 방에서 컨트롤러를 잡고 CRT 속 손가락 총으로 전투기를 격추하는 카메라 게임"></canvas><div class="arcade-vignette" aria-hidden="true"></div><button id="arcade-start" class="arcade-start" aria-label="카메라로 게임 시작">${icon('camera')}</button><div class="arcade-controls" role="group" aria-label="게임 조작"><button id="arcade-camera" aria-label="카메라 시작" aria-pressed="false">${icon('camera')}</button><button id="arcade-reset" aria-label="게임 다시 시작">${icon('reset')}</button><button id="arcade-fullscreen" aria-label="전체 화면">${icon('expand')}</button></div><div id="arcade-error" class="arcade-error" role="alert"></div></main>`
+document.querySelector('#app')!.innerHTML=`<main class="arcade-app"><video id="arcade-video" autoplay playsinline muted aria-hidden="true"></video><canvas id="arcade-canvas" aria-label="로우폴리 방에서 컨트롤러를 잡고 CRT 속 손가락 총으로 전투기를 격추하는 카메라 게임"></canvas><div class="arcade-vignette" aria-hidden="true"></div><section id="arcade-entry" class="example-entry" aria-labelledby="arcade-title">
+  <div class="example-entry-content">
+    <h1 id="arcade-title">CRT Arcade</h1>
+    <ol>
+      <li>카메라 권한을 허용하고 얼굴과 손이 화면에 들어오게 하세요.</li>
+      <li>엄지를 세우고 검지를 뻗은 뒤 나머지 손가락을 접으세요. 검지로 전투기를 겨누면 자동으로 발사됩니다.</li>
+      <li>연속으로 격추하면 콤보가 쌓입니다. 체력이 줄면 얼굴을 화면 밖으로 빼서 회복하세요.</li>
+    </ol>
+    <button type="button" id="arcade-start">게임 시작</button>
+    <p id="arcade-error" role="alert"></p>
+  </div>
+</section><div class="arcade-controls" role="group" aria-label="게임 조작"><button id="arcade-camera" aria-label="카메라 시작" aria-pressed="false">${icon('camera')}</button><button id="arcade-reset" aria-label="게임 다시 시작">${icon('reset')}</button><button id="arcade-fullscreen" aria-label="전체 화면">${icon('expand')}</button></div></main>`
 const $=<T extends HTMLElement>(q:string)=>document.querySelector<T>(q)!
 const video=$<HTMLVideoElement>('#arcade-video'),canvas=$<HTMLCanvasElement>('#arcade-canvas'),start=$<HTMLButtonElement>('#arcade-start'),camera=$<HTMLButtonElement>('#arcade-camera')
+const entry=$<HTMLElement>('#arcade-entry')
 const game=new ArcadeGame(),monitor=new ArcadeMonitor()
 let scene:ArcadeScene|null=null
 try{scene=new ArcadeScene(canvas,monitor)}catch{$('#arcade-error').textContent='3D 화면을 준비하지 못했어요. 최신 Chrome 또는 Safari에서 다시 열어주세요.';start.disabled=camera.disabled=true}
@@ -22,10 +34,10 @@ const previous=new Map<string,{tip:Point;direction:Point;curls:number[];neutral:
 function resetTracking(){hands=[];face=null;previous.clear();monitor.eyes=[];monitor.eyeGlow=0;lastHandAt=lastFaceAt=lastTrackingTime=0}
 function updateButton(){camera.innerHTML=icon(active?'off':'camera');camera.setAttribute('aria-label',active?'카메라 끄기':'카메라 시작');camera.setAttribute('aria-pressed',String(active))}
 function stopCamera(){generation++;active=busy=false;stream?.getTracks().forEach(track=>track.stop());stream=null;video.srcObject=null;tracker?.close();tracker=null;clearTimeout(watchdog);resetTracking();updateButton()}
-function fail(text:string){stopCamera();start.hidden=false;$('#arcade-error').textContent=text}
+function fail(text:string){stopCamera();entry.hidden=false;$('#arcade-error').textContent=text}
 async function startCamera(){
   if(loading||!scene)return
-  loading=true;start.disabled=camera.disabled=true;start.hidden=false;start.classList.add('loading');$('#arcade-error').textContent=''
+  loading=true;start.disabled=camera.disabled=true;entry.hidden=false;start.textContent='카메라 연결 중…';$('#arcade-error').textContent=''
   try{
     if(!isSecureContext||!navigator.mediaDevices?.getUserMedia)throw new Error('카메라는 HTTPS 또는 localhost에서 사용할 수 있어요.')
     stopCamera()
@@ -36,11 +48,11 @@ async function startCamera(){
     if(disposed||tracker!==tracking){tracking.close();return}
     tracking.onresult=data=>{busy=false;clearTimeout(watchdog);if(data.generation===generation&&active)receive(data)}
     tracking.onerror=()=>fail('손과 눈 인식이 중단됐어요. 카메라를 다시 켜주세요.')
-    active=true;lastVideoTime=-1;start.hidden=true;updateButton()
+    active=true;lastVideoTime=-1;entry.hidden=true;updateButton()
     if(document.hidden){stream.getVideoTracks().forEach(t=>t.enabled=false);video.pause()}
     stream.getVideoTracks()[0]?.addEventListener('ended',()=>{if(active)fail('카메라 연결이 끊겼어요.')})
   }catch(error){const name=error instanceof Error?error.name:'';fail(name==='NotAllowedError'?'브라우저와 OS의 카메라 권한을 허용한 뒤 다시 눌러주세요.':name==='NotFoundError'?'연결된 카메라를 찾지 못했어요.':name==='NotReadableError'?'다른 앱에서 카메라를 사용 중인지 확인해주세요.':error instanceof Error?error.message:'카메라를 시작하지 못했어요.')}
-  finally{loading=false;start.disabled=camera.disabled=false;start.classList.remove('loading')}
+  finally{loading=false;start.disabled=camera.disabled=false;start.textContent='게임 시작'}
 }
 function screenPoint(point:Point){const uv=cameraToSurface(point,video.videoWidth/video.videoHeight,4/3,true);return{x:uv.x*640,y:(1-uv.y)*480}}
 function receive(data:Tracking){
@@ -81,11 +93,10 @@ function frame(now:number){
   game.update(dt,hands,fresh?face:null,fresh)
   if(!lastMonitor||now-lastMonitor>=1000/30-1){monitor.render(game,video,active,dt+(lastMonitor?Math.max(0,(now-lastMonitor)/1000-dt):0));lastMonitor=now}
   scene?.render(game,dt)
-  if(!start.hidden&&scene){const center=scene.screenCenter();start.style.left=`${center.x}px`;start.style.top=`${center.y}px`}
   animation=requestAnimationFrame(frame)
 }
 animation=requestAnimationFrame(frame)
-start.addEventListener('click',()=>void startCamera());camera.addEventListener('click',()=>{if(active){stopCamera();start.hidden=false}else void startCamera()})
+start.addEventListener('click',()=>void startCamera());camera.addEventListener('click',()=>{if(active){stopCamera();entry.hidden=false}else void startCamera()})
 $('#arcade-reset').addEventListener('click',()=>{game.reset();resetTracking()})
 $('#arcade-fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen?.()}catch{/* Preserve the camera when fullscreen is unavailable. */}})
 addEventListener('resize',()=>scene?.resize());addEventListener('blur',()=>{hands=[];previous.clear()})

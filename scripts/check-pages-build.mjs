@@ -29,12 +29,12 @@ for (const [, value] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
 const publicAssets = [
   'arcade.svg', 'rubber.svg', 'watertouch.svg', 'snow.svg', 'papa.svg', 'particle.svg',
   'hand-tracker.js', 'snow-tracker.js', 'papa-tracker.js', 'particle-tracker.js',
-  'rubber-tracker.js', 'minecraft-tracker.js', 'character-scan-worker.js',
+  'rubber-tracker.js', 'minecraft-tracker.js',
   'papa-runtime.js', 'particle-runtime.js', 'rubber-runtime.js', 'invisible-runtime.js', 'minecraft-segmenter.js',
   'mediapipe/vision_bundle.js', 'mediapipe/wasm/vision_wasm_internal.js',
   'mediapipe/wasm/vision_wasm_internal.wasm', 'mediapipe/wasm/vision_wasm_internal.wasm.gz',
   'mediapipe/hand_landmarker.task', 'mediapipe/face_landmarker.task',
-  'mediapipe/gesture_recognizer.task', 'mediapipe/pose_landmarker_lite.task', 'mediapipe/selfie_segmenter.tflite',
+  'mediapipe/pose_landmarker_lite.task', 'mediapipe/selfie_segmenter.tflite',
 ]
 for (const name of publicAssets) await checkURL(base + name)
 

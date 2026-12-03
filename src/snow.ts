@@ -25,21 +25,24 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML=`
   <canvas id="snow-world" aria-label="구름을 검지로 찌르면 사람의 윤곽에 눈이 쌓이는 화면"></canvas>
   <div class="snow-vignette" aria-hidden="true"></div>
   <header class="snow-header"><a class="snow-brand" href="./?example=snow">${icon('snow')}<span>Snow<span class="snow-brand-dot">.</span></span></a><div class="snow-tools"><button id="snow-help" class="snow-icon" aria-label="사용 방법">${icon('help')}</button><button id="snow-fullscreen" class="snow-icon" aria-label="전체 화면">${icon('expand')}</button></div></header>
-  <div class="snow-caption"><span id="snow-status-dot"></span><span id="snow-status">WINTER, ON CAMERA</span><i></i><span id="snow-caption-copy">작은 구름, 나만의 겨울</span></div>
-  <div class="snow-cloud-hint" id="cloud-hint">구름을 <span>톡</span> 건드려보세요 <span class="hint-spark">✳</span></div>
-  <section class="snow-intro" id="snow-intro" aria-labelledby="snow-title">
-    <span class="snow-eyebrow">A LITTLE CLOUD. A MOMENT OF WINTER.</span>
-    <h1 id="snow-title">겨울이,<br><em>당신에게 내려요.</em></h1>
-    <p>손끝으로 눈을 부르고, 어깨 위에 겨울을 쌓고.<br>입김이 서린 화면에는 작은 그림을 남겨보세요.</p>
-    <button id="snow-start" class="snow-primary">${icon('camera')}<span>카메라 시작하기</span>${icon('arrow')}</button>
-    <button id="snow-demo" class="snow-demo-link">카메라 없이 먼저 체험하기 <span>↗</span></button>
-    <small>영상은 기기 안에서만 처리돼요.</small><p id="snow-error" class="snow-error" role="alert"></p>
+  <div class="snow-caption"><span id="snow-status-dot"></span><span id="snow-status">CAMERA OFF</span><i></i><span id="snow-caption-copy">구름 · 눈 · 입김</span></div>
+  <section class="example-entry" id="snow-intro" aria-labelledby="snow-title">
+    <div class="example-entry-content">
+      <h1 id="snow-title">Snow</h1>
+      <ol>
+        <li>카메라 권한을 허용하고 검지로 구름을 건드리세요.</li>
+        <li>눈이 내릴 때 입을 벌리면 화면에 김이 서립니다.</li>
+        <li>검지로 김을 지우며 그림을 그리세요.</li>
+      </ol>
+      <button type="button" id="snow-start"><span>카메라 시작하기</span></button>
+      <p id="snow-error" role="alert"></p>
+    </div>
   </section>
   <div id="snow-live-hint" class="snow-live-hint" hidden>${icon('hand')}<span id="snow-hint-text">검지를 구름 가까이 가져가보세요.</span><button id="demo-start-camera" hidden>카메라 켜기 ↗</button></div>
-  <div class="snow-stats" id="snow-stats"><span class="snow-stats-title"><i></i>YOUR LITTLE WINTER</span><div><span><b id="snow-count">0</b>눈송이</span><span class="snow-stat-divider"></span><span><b id="snow-resting">0</b>쌓인 눈</span></div><span id="snow-tracking-info" class="snow-tracking-info">카메라를 켜면 나의 겨울이 시작돼요</span></div>
+  <div class="snow-stats" id="snow-stats"><span class="snow-stats-title"><i></i>눈 상태</span><div><span><b id="snow-count">0</b>눈송이</span><span class="snow-stat-divider"></span><span><b id="snow-resting">0</b>쌓인 눈</span></div><span id="snow-tracking-info" class="snow-tracking-info">카메라 꺼짐</span></div>
   <div class="snow-demo-tools" id="snow-demo-tools" hidden><button id="demo-breathe">${icon('breath')}<span>꾹 눌러 입김 불기</span></button><span>구름 클릭 · 화면 드래그로 김 지우기</span></div>
   <section class="snow-dock" aria-label="겨울 설정">
-    <div class="snow-dock-label">${icon('snow')}<span>나의 겨울<small>LET IT SNOW</small></span></div>
+    <div class="snow-dock-label">${icon('snow')}<span>눈 설정</span></div>
     <label class="snow-range" for="snow-density"><span>눈의 양 <output id="snow-density-value">65%</output></span><input id="snow-density" type="range" min="10" max="100" value="65"/></label>
     <label class="snow-range" for="snow-wind"><span>바람 <output id="snow-wind-value">고요하게</output></span><input id="snow-wind" type="range" min="-100" max="100" value="0"/></label>
     <i class="snow-dock-divider"></i>
@@ -47,11 +50,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML=`
     <button id="snow-reset" class="snow-icon" aria-label="눈과 입김 지우기">${icon('reset')}</button>
     <button id="snow-stop" class="snow-icon" aria-label="카메라 끄기" disabled>${icon('stop')}</button>
   </section>
-  <div class="snow-steps" id="snow-steps"><span><b>01</b> 검지로 구름을 톡</span><i></i><span><b>02</b> 몸 위로 소복소복</span><i></i><span><b>03</b> 입김 위에 그리는 낙서</span></div>
-  <footer class="snow-footer"><span>A SOFTER KIND OF INTERACTION.</span><span>HUMANSEG <i>×</i> HAND & FACE TRACKING</span></footer>
   <div id="snow-toast" class="snow-toast" role="status"></div>
 </main>
-<dialog id="snow-help-dialog" class="snow-dialog"><button id="snow-close-help" class="snow-icon snow-close" aria-label="닫기">${icon('close')}</button><span class="snow-eyebrow">A FEW LITTLE WINTER TRICKS</span><h2>나만의 겨울을 만나는 법.</h2><ol><li><b>검지로 구름을 찔러보세요.</b><p>양손의 검지를 추적해요. 구름에 닿으면 잠시 눈이 내려요. 한 번 더 건드리면 눈이 내리는 시간을 늘릴 수 있어요.</p></li><li><b>머리와 어깨 위에, 소복하게.</b><p>카메라 속 사람의 윤곽을 따라 눈이 부딪치고 쌓여요. 가파른 곳에서는 미끄러지고, 몸을 움직이면 받침을 잃은 눈이 떨어져요.</p></li><li><b>입을 벌려 입김을 불어보세요.</b><p>눈이 내릴 때 입 주변에 김이 서려요. 검지로 김을 지우며 그림을 그릴 수 있고, 남은 김은 천천히 사라져요.</p></li></ol><p class="snow-dialog-note">밝은 곳에서 얼굴과 손, 상반신이 보이게 서주세요. 카메라는 HTTPS 또는 localhost에서 사용할 수 있어요. 체험 모드에서는 마우스·터치와 ‘입김 불기’ 버튼을 사용해요.</p></dialog>`
+<dialog id="snow-help-dialog" class="snow-dialog"><button id="snow-close-help" class="snow-icon snow-close" aria-label="닫기">${icon('close')}</button><h2>Snow 사용 방법</h2><ol><li><b>검지로 구름을 찔러보세요.</b><p>양손의 검지를 추적해요. 구름에 닿으면 잠시 눈이 내려요. 한 번 더 건드리면 눈이 내리는 시간을 늘릴 수 있어요.</p></li><li><b>머리와 어깨 위에 눈이 쌓입니다.</b><p>카메라 속 사람의 윤곽을 따라 눈이 부딪치고 쌓여요. 가파른 곳에서는 미끄러지고, 몸을 움직이면 받침을 잃은 눈이 떨어져요.</p></li><li><b>입을 벌려 입김을 불어보세요.</b><p>눈이 내릴 때 입 주변에 김이 서려요. 검지로 김을 지우며 그림을 그릴 수 있고, 남은 김은 천천히 사라져요.</p></li></ol><p class="snow-dialog-note">밝은 곳에서 얼굴과 손, 상반신이 보이게 서주세요. 카메라는 HTTPS 또는 localhost에서 사용할 수 있어요. 체험 모드에서는 마우스·터치와 ‘입김 불기’ 버튼을 사용해요.</p><button type="button" class="snow-demo-link" id="snow-demo">카메라 없이 체험하기</button></dialog>`
 const $=<T extends HTMLElement>(s:string)=>document.querySelector<T>(s)!
 const video=$<HTMLVideoElement>('#snow-video'),canvas=$<HTMLCanvasElement>('#snow-world'),start=$<HTMLButtonElement>('#snow-start'),stop=$<HTMLButtonElement>('#snow-stop')
 const scene=new SnowScene(canvas,$<HTMLCanvasElement>('#snow-fog'),video)
@@ -62,7 +63,7 @@ const smoothed=new Map<string,Vec>()
 let toastTimer:ReturnType<typeof setTimeout>|undefined
 function toast(text:string){$('#snow-toast').textContent=text;$('#snow-toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#snow-toast').classList.remove('visible'),2700)}
 function status(text:string,live=false){$('#snow-status').textContent=text;$('#snow-status-dot').classList.toggle('live',live)}
-function showExperience(demo=false){$('#snow-intro').hidden=true;$('#snow-live-hint').hidden=false;$('#snow-demo-tools').hidden=!demo;$('#demo-start-camera').hidden=!demo;$('#snow-steps').hidden=true;$('#cloud-hint').hidden=true;document.body.classList.add('snow-experiencing')}
+function showExperience(demo=false){$('#snow-intro').hidden=true;$('#snow-live-hint').hidden=false;$('#snow-demo-tools').hidden=!demo;$('#demo-start-camera').hidden=!demo;document.body.classList.add('snow-experiencing')}
 function stopCamera(){generation++;ready=false;busy=false;scene.live=false;stream?.getTracks().forEach(track=>track.stop());stream=null;video.srcObject=null;video.classList.remove('on');worker?.terminate();worker=null;clearTimeout(watchdog);scene.resetTracking();smoothed.clear();stop.disabled=true}
 function trackingError(){stopCamera();scene.clear();$('#snow-intro').hidden=false;$('#snow-live-hint').hidden=true;$('#snow-demo-tools').hidden=true;$('#snow-error').textContent='인식이 중단됐어요. 카메라를 다시 시작해주세요.';status('CAMERA OFF');document.body.classList.remove('snow-experiencing')}
 function loadTracker(){return new Promise<void>((resolve,reject)=>{
@@ -90,7 +91,7 @@ async function startCamera(){
     stopCamera();scene.demo=false;scene.clear()
     const nextStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:960},height:{ideal:540},frameRate:{ideal:30,max:30}}})
     if(disposed){nextStream.getTracks().forEach(t=>t.stop());return}
-    stream=nextStream;video.srcObject=stream;await video.play();video.classList.add('on');status('PREPARING YOUR WINTER')
+    stream=nextStream;video.srcObject=stream;await video.play();video.classList.add('on');status('LOADING TRACKING')
     await loadTracker()
     if(disposed)return
     scene.live=true;scene.lastHumanAt=performance.now();scene.lastTrackingAt=performance.now();scene.mirror=true;lastVideoTime=-1;smoothed.clear();lastTipTime=0;stop.disabled=false
@@ -159,9 +160,10 @@ scene.onCloud=()=>{if(scene.live)toast('눈이 내려요. 가만히 어깨 위�
 start.addEventListener('click',()=>void startCamera());$('#demo-start-camera').addEventListener('click',()=>void startCamera())
 $('#snow-demo').addEventListener('click',()=>{
   if(starting)return
-  stopCamera();scene.clear();scene.demo=true;scene.demoBody();showExperience(true);status('WINTER PLAYGROUND',true);$('#snow-caption-copy').textContent='마우스와 터치로 만나는 겨울';$('#snow-hint-text').textContent='구름을 클릭하고, 입김을 불어 그림을 그려보세요.';$('#snow-tracking-info').textContent='체험용 윤곽 · 실제 카메라 인식 아님'
+  help.close()
+  stopCamera();scene.clear();scene.demo=true;scene.demoBody();showExperience(true);status('PLAYGROUND',true);$('#snow-caption-copy').textContent='마우스 · 터치';$('#snow-hint-text').textContent='구름을 클릭하고, 입김을 불어 그림을 그려보세요.';$('#snow-tracking-info').textContent='체험용 윤곽 · 실제 카메라 인식 아님'
 })
-stop.addEventListener('click',()=>{stopCamera();scene.clear();scene.demo=false;$('#snow-intro').hidden=false;$('#snow-live-hint').hidden=true;$('#snow-demo-tools').hidden=true;$('#snow-steps').hidden=false;$('#cloud-hint').hidden=false;document.body.classList.remove('snow-experiencing');status('CAMERA OFF');$('#snow-tracking-info').textContent='카메라를 켜면 나의 겨울이 시작돼요'})
+stop.addEventListener('click',()=>{stopCamera();scene.clear();scene.demo=false;$('#snow-intro').hidden=false;$('#snow-live-hint').hidden=true;$('#snow-demo-tools').hidden=true;document.body.classList.remove('snow-experiencing');status('CAMERA OFF');$('#snow-tracking-info').textContent='카메라 꺼짐'})
 $('#snow-reset').addEventListener('click',()=>{scene.clear();toast('눈과 입김을 말끔하게 정리했어요.')})
 $('#snow-contour').addEventListener('click',()=>{scene.showContour=!scene.showContour;$('#snow-contour').setAttribute('aria-pressed',String(scene.showContour))})
 const density=$<HTMLInputElement>('#snow-density'),wind=$<HTMLInputElement>('#snow-wind')

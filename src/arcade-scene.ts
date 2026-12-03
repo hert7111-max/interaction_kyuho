@@ -93,7 +93,6 @@ export class ArcadeScene{
     const view=arcadeView(aspect);this.camera.fov=view.fov;this.camera.position.set(...view.position);this.camera.lookAt(...view.target);this.camera.updateProjectionMatrix()
     this.controller.group.scale.setScalar(view.controllerScale);this.controller.group.position.y=CONTROLLER_Y
   }
-  screenCenter(){const p=new THREE.Vector3();this.screenMesh.getWorldPosition(p);p.project(this.camera);return{x:(p.x*.5+.5)*this.width,y:(-.5*p.y+.5)*this.height}}
   render(game:ArcadeGame,dt:number){
     if(this.disposed)return
     if(this.monitorVersion!==this.monitor.version){this.monitorTexture.needsUpdate=true;this.monitorVersion=this.monitor.version}
