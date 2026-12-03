@@ -29,25 +29,39 @@ document.querySelector('#app')!.innerHTML = `
       <a href="./">홈으로</a>
       <h1>방명록</h1>
     </header>
-    <form id="guestbook-form">
-      <label for="guestbook-name">이름</label>
-      <input id="guestbook-name" name="name" autocomplete="nickname" required maxlength="30" placeholder="이름을 입력하세요">
-      <label for="guestbook-message">하고 싶은 말</label>
-      <textarea id="guestbook-message" name="message" rows="4" required maxlength="500" placeholder="메시지를 남겨주세요"></textarea>
-      <div class="guestbook-form-actions">
-        <button type="submit" id="guestbook-submit" disabled>작성하기</button>
-        <p id="guestbook-feedback" role="status"></p>
+    <div class="guestbook-console">
+      <div class="guestbook-console-left" aria-hidden="true">
+        <span class="guestbook-led"></span>
+        <span class="guestbook-dpad"></span>
       </div>
-    </form>
-    <section class="guestbook-wall" aria-labelledby="guestbook-wall-title">
-      <div class="guestbook-wall-header">
-        <h2 id="guestbook-wall-title">남겨진 글</h2>
-        <button type="button" id="guestbook-refresh" hidden>최신 글 확인</button>
+      <div class="guestbook-bezel">
+        <div class="guestbook-display">
+          <form id="guestbook-form">
+            <label for="guestbook-name">이름</label>
+            <input id="guestbook-name" name="name" autocomplete="nickname" required maxlength="30" placeholder="이름을 입력하세요">
+            <label for="guestbook-message">하고 싶은 말</label>
+            <textarea id="guestbook-message" name="message" rows="4" required maxlength="500" placeholder="메시지를 남겨주세요"></textarea>
+            <div class="guestbook-form-actions">
+              <button type="submit" id="guestbook-submit" disabled>작성하기</button>
+              <p id="guestbook-feedback" role="status"></p>
+            </div>
+          </form>
+          <section class="guestbook-wall" aria-labelledby="guestbook-wall-title">
+            <div class="guestbook-wall-header">
+              <h2 id="guestbook-wall-title">남겨진 글</h2>
+              <button type="button" id="guestbook-refresh" hidden>최신 글 확인</button>
+            </div>
+            <p id="guestbook-status" role="status">방명록을 불러오는 중입니다.</p>
+            <ul id="guestbook-list" class="guestbook-list"></ul>
+            <button type="button" id="guestbook-more" hidden>이전 글 더 보기</button>
+          </section>
+        </div>
       </div>
-      <p id="guestbook-status" role="status">방명록을 불러오는 중입니다.</p>
-      <ul id="guestbook-list" class="guestbook-list"></ul>
-      <button type="button" id="guestbook-more" hidden>이전 글 더 보기</button>
-    </section>
+      <div class="guestbook-console-right" aria-hidden="true">
+        <span class="guestbook-game-buttons"><i></i><i></i></span>
+        <span class="guestbook-speaker"></span>
+      </div>
+    </div>
   </main>
 `
 
